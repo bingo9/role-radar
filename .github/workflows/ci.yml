@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --all-groups
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      # No API keys needed: tests use TestModel / FunctionModel and block real model requests.
+      - run: uv run pytest -q
+        env:
+          PYDANTIC_AI_NO_BANNER: "1"
+          PYDANTIC_AI_NO_VERSION_CHECK: "1"

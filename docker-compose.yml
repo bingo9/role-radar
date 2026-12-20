@@ -1,0 +1,19 @@
+# Weekend 2+: Postgres with pgvector for application history and bullet retrieval.
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: role_radar
+      POSTGRES_PASSWORD: role_radar
+      POSTGRES_DB: role_radar
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U role_radar"]
+      interval: 5s
+      retries: 10
+
+volumes:
+  pgdata:

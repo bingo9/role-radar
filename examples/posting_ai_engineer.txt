@@ -1,0 +1,20 @@
+AI Engineer - Northwind Labs (Remote, US)
+
+We're building agentic workflows for logistics teams. You'll own LLM features end to end.
+
+Responsibilities
+- Design and ship LLM-powered agents with tool use and structured outputs
+- Build evaluation harnesses and monitor quality in production
+- Work across our Python backend and React frontend
+
+Requirements
+- 3+ years of professional software engineering
+- Strong Python
+- Experience with LLM APIs and retrieval-augmented generation (RAG)
+- Experience with evals / LLM testing
+- Kubernetes
+
+Nice to have
+- TypeScript / React
+- Experience with PydanticAI, LangGraph, or similar agent frameworks
+- Observability tooling (OpenTelemetry, Logfire, Datadog)
